@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "concurrently -k \"vite\" \"wait-on http://127.0.0.1:5173 && npm run build:electron && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
     "build:web": "tsc -b && vite build",
-    "build": "npm run build:electron && npm run build:web && electron-builder",
+    "build": "npm run build:electron && npm run build:web && electron-builder --publish never",
     "typecheck": "tsc -b --pretty && tsc -p electron/tsconfig.json --noEmit",
     "test": "vitest run",
     "build:electron": "tsc -p electron/tsconfig.json"
