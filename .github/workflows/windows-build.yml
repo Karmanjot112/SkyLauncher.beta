@@ -1,19 +1,25 @@
+
 name: Windows Build
+
 on:
   workflow_dispatch:
   push:
     tags: ["v*"]
+
 jobs:
   build:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
       - run: npm install
       - run: npm run typecheck
       - run: npm run build
+
       - uses: actions/upload-artifact@v4
         with:
           name: SkyLauncher-Windows-x64
